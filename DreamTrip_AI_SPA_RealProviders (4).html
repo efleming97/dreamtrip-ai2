@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DreamTrip AI — Real Providers (Sleek Light)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff;
+  --ink:#0a1720; --muted:#5b6b76;
+  --line:#ebeff3;
+  --brand:#00b7c7; --brand-2:#5ee1e6;
+  --accent:#111827;
+  --radius:18px;
+  --shadow:0 12px 40px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit}
+/* Top nav */
+.navbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px 22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 6px 18px rgba(0,183,199,.45)}
+.navlinks a{padding:8px 10px;border-radius:10px;font-weight:700;color:#0a1720;opacity:.9}
+.navlinks a.active{background:#f4f7fb}
+/* Hero with crisp light card overlay */
+.hero{position:relative;min-height:320px;display:grid;place-items:center;text-align:center;padding:64px 24px;background:#fff}
+.hero-inner{max-width:960px;background:rgba(255,255,255,.85);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:28px;padding:28px 22px}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,48px);letter-spacing:-.01em}
+.hero p{margin:0 auto;max-width:820px;font-size:clamp(15px,2.2vw,18px);color:var(--muted)}
+/* Layout */
+.container{max-width:1200px;margin:0 auto;padding:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.card-header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.card-body{padding:20px}
+.grid{display:grid;gap:18px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1000px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.field{display:grid;gap:8px}
+.input,select{width:100%;padding:14px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}
+.kicker{display:inline-block;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-size:12px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#eefbfc;color:#026b6e;padding:6px 10px;border-radius:999px;font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#f6f9fc;padding:6px 10px;border-radius:999px;color:#0a1720;font-weight:700;border:1px solid var(--line)}
+.flex{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{appearance:none;border:none;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#052a2f;box-shadow:0 10px 24px rgba(0,183,199,.30)}
+.btn:hover{filter:saturate(110%)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:#0a1720;box-shadow:none}
+.section{display:none}.section.active{display:block}
+.help{color:var(--muted);font-size:13px}
+/* Photo blocks */
+.hero-photo{width:100%;height:420px;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:12px}
+.gallery img{width:100%;height:200px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+/* Result cards */
+.result-photo{position:relative;height:240px;overflow:hidden;border-bottom:1px solid var(--line)}
+.result-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .result-photo img{transform:scale(1.04)}
+/* Skeleton */
+.skeleton{background:linear-gradient(90deg,#f4f7fb 25%, #eef3f8 37%, #f4f7fb 63%);background-size:400% 100%;animation:skeleton 1.4s ease infinite}
+@keyframes skeleton{0%{background-position:100% 0}100%{background-position:0 0}}
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(2,10,20,.56);display:none;align-items:center;justify-content:center;z-index:100}
+.modal.active{display:flex}
+.sheet{background:#fff;border-radius:22px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(15,23,42,.25);width:min(1100px,96vw);max-height:92vh;overflow:auto;padding:22px}
+.divider{height:1px;background:var(--line);margin:14px 0}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+.table th{font-weight:800;color:#334155}
+.prices{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.small{font-size:12px;color:#6b7280}
+/* Typeahead */
+.ta-wrap{position:relative}
+.ta-list{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:280px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);display:none}
+.ta-list.active{display:block}
+.ta-item{padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--line)}
+.ta-item:last-child{border-bottom:none}
+.ta-item b{font-weight:800}
+.ta-group{padding:6px 10px;font-size:12px;color:#58727f;background:#f8fafc;position:sticky;top:0}
+</style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo"><span class="dot"></span> DreamTrip AI</div>
+    <div class="navlinks" id="navlinks">
+      <a href="#questions" data-route class="active">Questions</a>
+      <a href="#results" data-route>Results</a>
+      <a href="#itinerary" data-route>Itinerary</a>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <section class="section active" id="questions">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=2000&auto=format&fit=crop" alt="Tropical overview">
+        </div>
+        <div class="hero">
+          <div class="hero-inner">
+            <h1>Find your dream escape</h1>
+            <p>Enter your <b>city</b>, <b>airport</b>, or <b>IATA code</b>. We’ll show your best-matched destinations with real images, flight time, and a bookable itinerary.</p>
+            <div class="flex" style="justify-content:center;margin-top:14px">
+              <span class="badge" id="airportsStatus">Airports: loading…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:24px">
+        <div class="card-header">
+          <div><div class="kicker">Step 1</div><h3 style="margin:6px 0 0">Your trip basics</h3></div>
+        </div>
+        <div class="card-body">
+          <div class="grid grid-3">
+            <div class="field">
+              <label>Origin (city / airport / IATA)</label>
+              <div class="ta-wrap">
+                <input id="originInput" class="input" placeholder="e.g., 'Paris' or 'CDG' or 'Heathrow'" autocomplete="off">
+                <div id="originList" class="ta-list"></div>
+              </div>
+              <div class="help">We’ll find all IATA airports for your city and rank the main ones first.</div>
+            </div>
+            <div class="field">
+              <label>Trip start date</label>
+              <input id="startDate" class="input" type="date">
+            </div>
+            <div class="field">
+              <label>Exact number of days</label>
+              <input id="daysExact" class="input" type="number" min="1" max="60" value="7">
+            </div>
+            <div class="field">
+              <label>Max flight time (one way)</label>
+              <select id="maxHours" class="input">
+                <option value="6">Up to 6 hours</option>
+                <option value="9" selected>Up to 9 hours</option>
+                <option value="12">Up to 12 hours</option>
+                <option value="16">Up to 16 hours</option>
+                <option value="100">Any length</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Preferred continent</label>
+              <select id="continent" class="input">
+                <option value="">Any</option><option>Africa</option><option>Asia</option><option>Europe</option><option>North America</option><option>Oceania</option><option>South America</option><option>Mediterranean</option><option>Caribbean</option><option>Atlantic</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Travel vibe</label>
+              <select id="vibe" class="input">
+                <option>beach</option><option>island</option><option>romantic</option><option>nightlife</option><option>adventure</option><option>diving</option><option>luxury</option><option>culture</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Climate preference</label>
+              <select id="climate" class="input">
+                <option value="">Any</option><option>tropical</option><option>warm</option><option>temperate</option><option>mild</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex" style="margin-top:16px">
+            <button id="startBtn" class="btn">See my matches</button>
+            <a class="btn btn-ghost" href="#results" data-route>Skip to results</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="section" id="results">
+    <div class="container">
+      <div class="hero" style="padding:32px 22px">
+        <div class="hero-inner">
+          <h1>Your top matches</h1>
+          <p>AI-picked using your preferences — with estimated flight time and real photos for each city.</p>
+          <div class="flex" id="summary" style="justify-content:center;margin-top:8px"></div>
+        </div>
+      </div>
+      <div class="grid grid-3" id="resultsGrid" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <!-- ITINERARY -->
+  <section class="section" id="itinerary">
+    <div class="container">
+      <div class="hero" style="padding:32px 22px">
+        <div class="hero-inner">
+          <h1 id="cityTitle">Personalized Itinerary</h1>
+          <p id="cityTagline">Exactly your chosen number of days • Real photo gallery</p>
+          <div class="flex" style="justify-content:center;margin-top:14px">
+            <button id="btnBookAll" class="btn">Book Entire Trip</button>
+            <button class="btn btn-ghost" id="btnDownload">Download JSON</button>
+          </div>
+        </div>
+      </div>
+      <div id="cityGallery" class="gallery"></div>
+      <div class="grid grid-3" id="days" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- Booking Modal -->
+  <div class="modal" id="bookingModal">
+    <div class="sheet">
+      <div class="flex" style="justify-content:space-between;align-items:center">
+        <div>
+          <div class="kicker">Checkout</div>
+          <h3 style="margin:6px 0 0">Book Your Trip</h3>
+        </div>
+        <button class="btn btn-ghost" id="closeModal">Close</button>
+      </div>
+      <div class="divider"></div>
+      <div id="cartSummary" class="help" style="margin-bottom:10px"></div>
+      <table class="table" id="cartTable">
+        <thead><tr><th>Item</th><th>Provider</th><th>Details</th><th>Est. Price</th><th>Link</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="divider"></div>
+      <div class="prices"><strong>Total (est.):</strong><span id="totalPrice" class="pill">$0</span></div>
+      <p class="small" style="margin-top:6px">In production, flight deep links come from Skyscanner’s Live Prices API (<code>deepLink</code>). Hotel links use Booking.com affiliate parameters (<code>aid=</code>). Activities link to GetYourGuide/Viator searches.</p>
+    </div>
+  </div>
+
+  <!-- Minimal inline cities -->
+  <script id="cities-data" type="application/json">
+  [
+    {"city":"Auckland","country":"New Zealand","lat":-36.8485,"lon":174.7633,"population":1620000,"tags":["urban","nature","food"],"region":"Oceania","continent":"Oceania","climate":"mild"},
+    {"city":"Sydney","country":"Australia","lat":-33.8688,"lon":151.2093,"population":5312000,"tags":["beach","urban","harbor"],"region":"Oceania","continent":"Oceania","climate":"temperate"},
+    {"city":"Bora Bora","country":"French Polynesia","lat":-16.5004,"lon":-151.7415,"population":10700,"tags":["island","luxury","romantic"],"region":"Oceania","continent":"Oceania","climate":"tropical"},
+    {"city":"Phuket","country":"Thailand","lat":7.8804,"lon":98.3923,"population":420000,"tags":["island","beach","nightlife"],"region":"Asia","continent":"Asia","climate":"tropical"},
+    {"city":"Denpasar (Bali)","country":"Indonesia","lat":-8.6705,"lon":115.2126,"population":914000,"tags":["island","culture","beach"],"region":"Asia","continent":"Asia","climate":"tropical"}
+  ]
+  </script>
+
+<script>
+/* Router */
+const routes = ["questions","results","itinerary"];
+function showSection(id){ routes.forEach(r=>document.getElementById(r).classList.toggle('active', r===id)); document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+id)); location.hash='#'+id; }
+window.addEventListener('hashchange',()=>{ const d=(location.hash||'#questions').replace('#',''); if(routes.includes(d)) showSection(d); });
+if(!location.hash) location.hash='#questions'; else showSection(location.hash.replace('#',''));
+
+/* Cities & Airports */
+let CITIES=[]; let AIRPORTS=[];
+function loadInlineCities(){ try{ return JSON.parse(document.getElementById('cities-data').textContent)||[]; }catch{return [];} }
+function loadCities(){ const s=localStorage.getItem('cities_inline'); if(s){try{const a=JSON.parse(s); if(Array.isArray(a)&&a.length) return a;}catch{}} return loadInlineCities(); }
+CITIES = loadCities();
+const AIRPORTS_URL='https://raw.githubusercontent.com/mwgg/Airports/master/airports.json';
+const badge=document.getElementById('airportsStatus');
+async function ensureAirports(force=false){
+  try{
+    if(!force){ const cached=localStorage.getItem('airports_inline'); if(cached){ const a=JSON.parse(cached); if(Array.isArray(a)&&a.length){ AIRPORTS=a; if(badge) badge.textContent=`Airports: ${a.length} cached`; return; } } }
+    if(badge) badge.textContent='Airports: fetching…';
+    const res=await fetch(AIRPORTS_URL,{cache:'no-store'}); const dict=await res.json();
+    const arr=[]; for(const icao in dict){ const v=dict[icao]; if(v&&v.iata&&v.iata.length===3){ arr.push({iata:v.iata,name:v.name,city:v.city,country:v.country,lat:parseFloat(v.lat),lon:parseFloat(v.lon)}) } }
+    const seen=new Set(); const clean=[]; for(const a of arr){ if(!seen.has(a.iata)){ clean.push(a); seen.add(a.iata);} }
+    AIRPORTS=clean; localStorage.setItem('airports_inline', JSON.stringify(clean)); if(badge) badge.textContent=`Airports: ${clean.length} loaded`;
+  }catch(e){ console.error(e); if(badge) badge.textContent='Airports: failed — retry'; }
+}
+ensureAirports(false);
+
+/* Helpers */
+function haversine(lat1, lon1, lat2, lon2){ const R=6371; const dLat=(lat2-lat1)*Math.PI/180, dLon=(lon2-lon1)*Math.PI/180; const a=Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2; return R*(2*Math.atan2(Math.sqrt(1-a),1)); }
+function estimateFlightHours(distKm){ return ((distKm / 820) + 0.6); }
+function fmtHours(h){ const hh=Math.floor(h), mm=Math.round((h-hh)*60); return `${hh}h ${mm.toString().padStart(2,'0')}m`; }
+function randomScoreFromPrefs(city,prefs){ let score=54+Math.random()*18; if(prefs.continent&&city.continent===prefs.continent)score+=10; if(prefs.vibe){ const has=(city.tags||[]).some(t=>t.toLowerCase().includes((prefs.vibe||'').toLowerCase())); if(has)score+=8;} if(prefs.climate&&city.climate===prefs.climate)score+=6; return Math.min(99,Math.round(score)); }
+function unsplash(q){ return `https://source.unsplash.com/1600x1000/?${encodeURIComponent(q)}`; }
+function photoCandidates(city){
+  const cc=city.country||''; const name=city.city||''; const cont=city.continent||'';
+  return [
+    unsplash(`${name} ${cc} landmark`),
+    unsplash(`${name} ${cc} beach`),
+    unsplash(`${name} ${cc} skyline`),
+    unsplash(`${name} landmark`),
+    unsplash(`${name} beach`),
+    unsplash(`${cont} beach`),
+    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop'
+  ];
+}
+function loadWithFallback(imgEl, urls){
+  if(!urls || !urls.length){ imgEl.src = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop'; imgEl.classList.remove('skeleton'); return; }
+  const next = urls.shift(); const test = new Image();
+  test.onload = ()=>{ imgEl.src = next; imgEl.classList.remove('skeleton'); };
+  test.onerror = ()=> loadWithFallback(imgEl, urls);
+  test.src = next;
+}
+function addDays(dateStr, n){ const d = new Date(dateStr||new Date().toISOString().slice(0,10)); d.setDate(d.getDate()+n); const yyyy=d.getFullYear(); const mm=String(d.getMonth()+1).padStart(2,'0'); const dd=String(d.getDate()).padStart(2,'0'); return `${yyyy}-${mm}-${dd}`; }
+function primaryAirportForCity(cityObj){
+  const cityName=(cityObj.city||'').toLowerCase();
+  const candidates = AIRPORTS.filter(a => (a.city||'').toLowerCase().includes(cityName));
+  if(!candidates.length){
+    const withDist = AIRPORTS.map(a=>({a, d: cityObj.lat && cityObj.lon ? haversine(cityObj.lat, cityObj.lon, a.lat||0, a.lon||0) : 99999}));
+    withDist.sort((x,y)=>x.d-y.d);
+    return withDist[0]?.a || null;
+  }
+  candidates.sort((x,y)=>{
+    const xi = (x.name||'').toLowerCase().includes('international') ? -1 : 0;
+    const yi = (y.name||'').toLowerCase().includes('international') ? -1 : 0;
+    if(xi!==yi) return xi-yi;
+    return (x.name||'').length - (y.name||'').length;
+  });
+  return candidates[0];
+}
+
+/* State */
+const state={ prefs: JSON.parse(localStorage.getItem('prefs')||'{}'), origin: JSON.parse(localStorage.getItem('origin')||'null'), chosen:null };
+function savePrefs(p){ localStorage.setItem('prefs', JSON.stringify(p)); state.prefs=p; }
+function saveOrigin(o){ localStorage.setItem('origin', JSON.stringify(o)); state.origin=o; }
+function chooseCity(c){ state.chosen=c; localStorage.setItem('chosenCity', JSON.stringify(c)); }
+
+/* Smart airport typeahead */
+const originInput=document.getElementById('originInput'); const originList=document.getElementById('originList');
+function smartAirportQuery(q){
+  if(!q) return [];
+  const s=q.trim().toLowerCase();
+  const iataExact=(s.length===3)?AIRPORTS.filter(a=>(a.iata||'').toLowerCase()===s):[]; if(iataExact.length) return iataExact;
+  const iataStarts=AIRPORTS.filter(a=>(a.iata||'').toLowerCase().startsWith(s));
+  const cityMatches=AIRPORTS.filter(a=>(a.city||'').toLowerCase().includes(s));
+  const nameMatches=AIRPORTS.filter(a=>(a.name||'').toLowerCase().includes(s));
+  const withRank=(arr,base)=>arr.map(a=>{let sc=base; if((a.name||'').toLowerCase().includes('international')) sc+=2; sc+=Math.max(0,1.5-((a.name||'').length/30)); return {a,sc};});
+  const merged=[...withRank(cityMatches,10),...withRank(iataStarts,7),...withRank(nameMatches,5)];
+  const best=new Map(); for(const {a,sc} of merged){ if(!a.iata) continue; if(!best.has(a.iata)||best.get(a.iata).sc<sc){ best.set(a.iata,{a,sc}); } }
+  return [...best.values()].sort((x,y)=>y.sc-x.sc).map(x=>x.a).slice(0,60);
+}
+function renderOriginList(items){
+  if(!items.length){ originList?.classList.remove('active'); if(originList) originList.innerHTML=''; return; }
+  const groups={}; for(const a of items){ const k=`${a.city||'—'}, ${a.country||''}`; (groups[k]=groups[k]||[]).push(a); }
+  let html=''; for(const [k,aps] of Object.entries(groups)){ html+=`<div class="ta-group">${k}</div>`; html+=aps.map(a=>`<div class="ta-item" data-iata="${a.iata}"><b>${a.iata}</b> — ${a.name||''}</div>`).join(''); }
+  originList.innerHTML=html; originList.classList.add('active');
+}
+if(originInput){
+  originInput.addEventListener('input',()=>renderOriginList(smartAirportQuery(originInput.value)));
+  originList.addEventListener('click',(e)=>{ const it=e.target.closest('.ta-item'); if(!it) return; const code=it.getAttribute('data-iata'); const ap=AIRPORTS.find(a=>a.iata===code); if(ap){ originInput.value=`${ap.city||''} — ${ap.iata}`; saveOrigin(ap); originList.classList.remove('active'); }});
+  originInput.addEventListener('blur',()=>setTimeout(()=>originList.classList.remove('active'),200));
+}
+
+/* Questions → Results */
+document.getElementById('startBtn')?.addEventListener('click', ()=>{
+  const prefs={
+    startDate: document.getElementById('startDate').value || new Date().toISOString().slice(0,10),
+    maxHours: parseFloat(document.getElementById('maxHours').value||'100'),
+    daysExact: Math.min(60,Math.max(1,parseInt(document.getElementById('daysExact').value||'7'))),
+    continent: document.getElementById('continent').value||null,
+    vibe: document.getElementById('vibe').value||null,
+    climate: document.getElementById('climate').value||null
+  };
+  const raw=(originInput?.value||'').trim(); let origin=state.origin; const sug=smartAirportQuery(raw); if(sug.length) origin=sug[0];
+  savePrefs(prefs); saveOrigin(origin||null);
+  showResults(); showSection('results');
+});
+
+/* Results (Always 10, exclude origin, guaranteed photos) */
+function showResults(){
+  const prefs=state.prefs||{}; const origin=state.origin;
+  const summary=document.getElementById('summary');
+  const originText=origin ? `${origin.city||''} ${origin.iata?('('+origin.iata+')'):''}`.trim() : 'Not set';
+  summary.innerHTML=[`<span class="pill">Origin: ${originText}</span>`,`<span class="pill">Start: ${prefs.startDate||'—'}</span>`,`<span class="pill">Days: ${prefs.daysExact||7}</span>`,`<span class="pill">Max flight: ${prefs.maxHours||'Any'}h</span>`,prefs.continent?`<span class="pill">Continent: ${prefs.continent}</span>`:'',prefs.vibe?`<span class="pill">Vibe: ${prefs.vibe}</span>`:'',prefs.climate?`<span class="pill">Climate: ${prefs.climate}</span>`:''].filter(Boolean).join('');
+
+  let scored=CITIES.map(c=>{
+    const s=randomScoreFromPrefs(c,prefs); let hours=null;
+    if(origin&&origin.lat&&origin.lon){ const d=haversine(origin.lat,origin.lon,c.lat,c.lon); hours=estimateFlightHours(d); }
+    return {...c,score:s,hours};
+  });
+
+  if(origin){
+    const name=(origin.city||'').trim().toLowerCase();
+    scored=scored.filter(c=>{
+      const different=c.city.trim().toLowerCase()!==name;
+      let far=true;
+      if(origin.lat&&origin.lon&&c.lat&&c.lon){ const d=haversine(origin.lat,origin.lon,c.lat,c.lon); far=d>80; }
+      return different&&far;
+    });
+  }
+
+  // Sort and choose always 10
+  scored.sort((a,b)=>b.score-a.score);
+  const eligible=scored.filter(c=>!c.hours||c.hours<= (prefs.maxHours||100)+0.5);
+  const remainder=scored.filter(c=>!eligible.includes(c));
+  let top=eligible.slice(0,10); if(top.length<10){ top=top.concat(remainder.slice(0,10-top.length)); }
+  top=top.slice(0,Math.min(10,scored.length));
+
+  const grid=document.getElementById('resultsGrid');
+  grid.innerHTML=top.map(c=>{
+    const key=encodeURIComponent(c.city+'|'+c.country);
+    const price=(200+Math.round(Math.random()*1200));
+    const stops=Math.random()>0.6?(Math.random()>0.5?'1 stop':'2 stops'):'Nonstop';
+    const htxt=c.hours?fmtHours(c.hours):'—';
+    const candidates=photoCandidates(c);
+    return `<div class="card" onclick="(function(){openItinerary('${key}')})()">
+      <div class="result-photo skeleton">
+        <img data-photos='${JSON.stringify(candidates)}' alt="${c.city} photo">
+      </div>
+      <div class="card-body">
+        <div class="flex" style="justify-content:space-between;align-items:baseline">
+          <div><strong style="font-size:18px">${c.city}</strong><div class="help">${c.country} • ${c.continent}</div></div>
+          <span class="badge">${c.score}% match</span>
+        </div>
+        <div class="flex" style="margin-top:10px">
+          <span class="pill">~ ${htxt} from you</span>
+          <span class="pill">From $${price}</span>
+          <span class="pill">${stops}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.querySelectorAll('#resultsGrid img[data-photos]').forEach(img=>{
+    const list = JSON.parse(img.getAttribute('data-photos')); loadWithFallback(img, [...list]);
+  });
+}
+function openItinerary(key){
+  const [cityName,country]=decodeURIComponent(key).split('|');
+  const found=CITIES.find(c=>c.city===cityName&&c.country===country)||CITIES.find(c=>c.city===cityName)||CITIES[0];
+  chooseCity(found); renderItinerary(); showSection('itinerary');
+}
+
+/* Itinerary */
+function renderItinerary(){
+  const prefs=state.prefs||{}; const found=state.chosen||JSON.parse(localStorage.getItem('chosenCity')||'null')||CITIES[0];
+  const daysExact=Math.min(60,Math.max(1,parseInt((prefs.daysExact||7))));
+  document.getElementById('cityTitle').innerText=`${found.city}, ${found.country}`;
+  document.getElementById('cityTagline').innerHTML=`${(found.tags||[]).slice(0,3).join(' • ')||'city break'} — ${found.continent} — <span class="badge">${daysExact}‑day plan starting ${prefs.startDate||'soon'}</span>`;
+
+  const galEl=document.getElementById('cityGallery');
+  const galCandidates = photoCandidates(found);
+  galEl.innerHTML = galCandidates.slice(0,3).map((_,i)=>`<div class="skeleton" style="height:200px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px"><img data-photos='${JSON.stringify(galCandidates)}' data-offset="${i}" alt="${found.city}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>`).join('');
+  galEl.querySelectorAll('img[data-photos]').forEach(img=>{
+    const list = JSON.parse(img.getAttribute('data-photos')); const off=parseInt(img.getAttribute('data-offset')||'0',10);
+    const rotated=list.slice(off).concat(list.slice(0,off)); loadWithFallback(img, [...rotated]);
+  });
+
+  const patterns=[
+    ["Morning beach & coffee","Private lagoon tour","Sunset dinner with view"],
+    ["Spa ritual","Snorkel coral garden","Night market food crawl"],
+    ["Scenic hike","Cooking class","Skybar cocktails"],
+    ["Catamaran cruise","Boutique stroll","Tasting menu"],
+    ["Kayak mangroves","Craft market","Beach bonfire"]
+  ];
+  const days=document.getElementById('days'); const cards=[];
+  for(let i=0;i<daysExact;i++){
+    const acts=patterns[i%patterns.length];
+    const dayCandidates = photoCandidates(found);
+    cards.push(`<div class="card" data-day="${i+1}">
+      <div class="skeleton" style="width:100%;height:180px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)">
+        <img data-photos='${JSON.stringify(dayCandidates)}' data-offset="${i%3}" alt="Day ${i+1}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+      </div>
+      <div class="card-body">
+        <div class="flex" style="justify-content:space-between;align-items:center">
+          <strong>Day ${i+1}</strong>
+          <span class="flex" style="gap:8px">
+            <button class="btn btn-ghost" onclick="swapDay(${i})">Customize</button>
+            <button class="btn btn-ghost" onclick="clearDay(${i})">Leave Blank</button>
+          </span>
+        </div>
+        <ul class="acts" style="margin:10px 0 0;padding-left:18px;line-height:1.9">
+          ${acts.map(a=>`<li>${a}</li>`).join('')}
+        </ul>
+      </div>
+    </div>`);
+  }
+  days.innerHTML=cards.join('');
+  document.querySelectorAll('#days img[data-photos]').forEach(img=>{
+    const list = JSON.parse(img.getAttribute('data-photos')); const off=parseInt(img.getAttribute('data-offset')||'0',10);
+    const rotated=list.slice(off).concat(list.slice(0,off)); loadWithFallback(img, [...rotated]);
+  });
+}
+function swapDay(i){
+  const ideas=[["Catamaran cruise","Boutique walk","Chef’s table"],["Kayak mangroves","Artisanal market","Bonfire"],["Intro dive","Zipline","Tapas tour"],["Market morning","Art walk","Sunset lookout"]];
+  const cards=document.querySelectorAll('#days .card'); const ul=cards[i].querySelector('.acts'); ul.innerHTML=ideas[Math.floor(Math.random()*ideas.length)].map(x=>`<li>${x}</li>`).join('');
+}
+function clearDay(i){
+  const cards=document.querySelectorAll('#days .card'); const ul=cards[i].querySelector('.acts'); ul.innerHTML=`<li style="list-style:none;color:#58727f">— Day left intentionally open for downtime —</li>`;
+}
+
+/* Book Entire Trip (real provider templates) */
+const btnBookAll=document.getElementById('btnBookAll'); const btnDownload=document.getElementById('btnDownload');
+const bookingModal=document.getElementById('bookingModal'); const closeModal=document.getElementById('closeModal');
+function toSkyscannerDate(d){ const yyyy=d.getFullYear(); const mm=String(d.getMonth()+1).padStart(2,'0'); const dd=String(d.getDate()).padStart(2,'0'); return `${yyyy}${mm}${dd}`; }
+btnBookAll.addEventListener('click',()=>{
+  const city=state.chosen||JSON.parse(localStorage.getItem('chosenCity')||'null')||CITIES[0];
+  const prefs=state.prefs||{}; const origin=state.origin||{iata:'XXX',city:'Your City'};
+  const startStr = prefs.startDate || new Date().toISOString().slice(0,10);
+  const endStr = addDays(startStr, Math.max(1,(prefs.daysExact||7))-1);
+  const start = new Date(startStr); const end = new Date(endStr);
+  const nights = Math.max(1, Math.round((end - start)/(1000*60*60*24)));
+
+  // Destination primary airport
+  const destAp = primaryAirportForCity(city);
+  const destIATA = destAp?.iata || 'XXX';
+
+  // Activities list (sample)
+  const days=document.querySelectorAll('#days .card');
+  const activities=[];
+  days.forEach(card=>{
+    const day=card.getAttribute('data-day');
+    card.querySelectorAll('.acts li').forEach(li=>{
+      const txt=li.textContent.trim();
+      if(!txt.startsWith('—')) activities.push({day:parseInt(day,10), name:txt, provider:'GetYourGuide', price: 50+Math.round(Math.random()*120)});
+    });
+  });
+
+  // Deeplink templates
+  const skyOut = toSkyscannerDate(start);
+  const skyBack = toSkyscannerDate(end);
+  const skyLink = `https://www.skyscanner.net/transport/flights/${(origin.iata||'XXX').toLowerCase()}/${destIATA.toLowerCase()}/${skyOut}/${skyBack}/?adults=1&cabinclass=economy`;
+
+  const bookingLink = `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(city.city+', '+city.country)}&checkin=${startStr}&checkout=${endStr}&group_adults=2&no_rooms=1&group_children=0`;
+  const tripLink = `https://www.trip.com/hotels/list?city=${encodeURIComponent(city.city)}&checkin=${startStr}&checkout=${endStr}`;
+  const expediaLink = `https://www.expedia.com/Hotel-Search?destination=${encodeURIComponent(city.city+', '+city.country)}&startDate=${startStr}&endDate=${endStr}&rooms=1&adults=2`;
+  const gygLink = `https://www.getyourguide.com/s/?q=${encodeURIComponent(city.city)}`;
+  const viatorLink = `https://www.viator.com/searchResults/all?text=${encodeURIComponent(city.city)}`;
+
+  // Mock prices (UI only)
+  const flightPrice = 300 + Math.round(Math.random()*1200);
+  const hotelNight = 150 + Math.round(Math.random()*400);
+  const hotelPrice = nights * hotelNight;
+
+  const cart=[
+    { type:'Flight (Round‑trip)', provider:'Skyscanner', details:`${origin.iata||'XXX'} ⇄ ${city.city} (${destIATA})`, price:flightPrice, link: skyLink },
+    { type:`Hotel (${nights} nights)`, provider:'Booking.com', details:`Top properties in ${city.city}`, price:hotelPrice, link: bookingLink },
+    { type:`Hotel (alt)`, provider:'Trip.com', details:`${city.city} • flexible rates`, price:null, link: tripLink },
+    { type:`Hotel (alt)`, provider:'Expedia', details:`${city.city} • member deals`, price:null, link: expediaLink },
+    { type:`Activities`, provider:'GetYourGuide', details:`Tours & experiences in ${city.city}`, price:null, link: gygLink },
+    { type:`Activities (alt)`, provider:'Viator', details:`More tours in ${city.city}`, price:null, link: viatorLink }
+  ];
+
+  const total=cart.reduce((s,i)=>s+(i.price||0),0);
+  document.getElementById('cartSummary').innerHTML = `<strong>${city.city}</strong> from <strong>${origin.city||origin.iata||'Your City'}</strong> • ${prefs.daysExact||7} days (${startStr} → ${endStr}) • ${activities.length} activities`;
+  const tbody=document.querySelector('#cartTable tbody'); tbody.innerHTML = cart.map(i=>`
+    <tr>
+      <td>${i.type}</td>
+      <td>${i.provider}</td>
+      <td>${i.details}</td>
+      <td>${i.price!==null?('$'+i.price):'—'}</td>
+      <td><a class="btn btn-ghost" href="${i.link}" target="_blank" rel="noopener">Book via ${i.provider}</a></td>
+    </tr>
+  `).join('');
+  document.getElementById('totalPrice').textContent = `$${total}`;
+  bookingModal.classList.add('active');
+});
+closeModal.addEventListener('click',()=>bookingModal.classList.remove('active'));
+
+/* Download JSON (snapshot) */
+btnDownload.addEventListener('click',()=>{
+  const city=state.chosen||JSON.parse(localStorage.getItem('chosenCity')||'null')||CITIES[0];
+  const prefs=state.prefs||{}; const origin=state.origin||{iata:'XXX',city:'Your City'};
+  const days=document.querySelectorAll('#days .card');
+  const activities=[];
+  days.forEach(card=>{
+    const day=card.getAttribute('data-day');
+    card.querySelectorAll('.acts li').forEach(li=>{
+      const txt=li.textContent.trim();
+      if(!txt.startsWith('—')) activities.push({day:parseInt(day,10), name:txt});
+    });
+  });
+  const snapshot={ version:'sleek-realproviders', origin, destination:city, startDate:prefs.startDate, days:prefs.daysExact||7, activities };
+  const blob=new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`DreamTrip_${city.city.replace(/\W+/g,'_')}_itinerary.json`; a.click(); URL.revokeObjectURL(a.href);
+});
+
+/* Nav actions */
+document.getElementById('navlinks').addEventListener('click',(e)=>{
+  const a=e.target.closest('[data-route]'); if(!a)return;
+  const id=a.getAttribute('href').replace('#','');
+  if(id==='results') showResults();
+  if(id==='itinerary') renderItinerary();
+});
+</script>
+</body>
+</html>
